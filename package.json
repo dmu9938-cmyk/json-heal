@@ -1,0 +1,41 @@
+{
+  "name": "json-heal",
+  "version": "0.1.0",
+  "description": "Zero-dependency real-time repair for truncated or malformed LLM streaming JSON.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/tests/*.test.js"
+  },
+  "keywords": [
+    "json",
+    "llm",
+    "streaming",
+    "repair",
+    "parser",
+    "ai"
+  ],
+  "author": "David Munkhnasan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmu9938-cmyk/json-heal.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
