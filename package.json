@@ -1,38 +1,36 @@
 {
-  "name": "json-heal",
+  "name": "@dmu9938-cmyk/json-heal",
   "version": "0.1.0",
   "description": "Zero-dependency real-time repair for truncated or malformed LLM streaming JSON.",
   "type": "module",
-  "main": "./dist/src/index.js",
-  "types": "./dist/src/index.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
+    "dist"
   ],
-  "scripts": {
-    "build": "tsc",
-    "test": "tsc && node --test dist/tests/*.test.js"
+  "engines": {
+    "node": ">=20"
   },
-  "keywords": [
-    "json",
-    "llm",
-    "streaming",
-    "repair",
-    "parser",
-    "ai"
-  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "test": "tsc && node --test build/tests/*.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": ["json", "llm", "streaming", "repair", "parser", "ai"],
   "author": "David Munkhnasan",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dmu9938-cmyk/json-heal.git"
+    "url": "git+https://github.com/dmu9938-cmyk/json-heal.git"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

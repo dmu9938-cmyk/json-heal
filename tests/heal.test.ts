@@ -29,3 +29,35 @@ describe("json-heal", () => {
     assert.equal(parsed.valid, true);
   });
 });
+
+describe("json-heal truncation safety", () => {
+  const documents = [
+    '{"a":"x\\u00e9\\n y","b":[1,-2.5e+10,true,false,null],"c":{"d":{}},"e":[]}',
+    '[{"k, \\"q":"v{["},12,"z"]',
+    '{"n":-0.5E-3,"s":"\\\\"}',
+  ];
+
+  it("returns parseable JSON for every prefix of a valid document", () => {
+    for (const document of documents) {
+      for (let end = 1; end <= document.length; end++) {
+        const prefix = document.slice(0, end);
+        assert.doesNotThrow(() => parseHealedJson(prefix), prefix);
+      }
+    }
+  });
+
+  it("leaves complete documents unchanged in meaning", () => {
+    for (const document of documents) {
+      assert.deepEqual(parseHealedJson(document), JSON.parse(document));
+    }
+  });
+
+  it("escapes control characters and handles single-line fences", () => {
+    assert.equal(parseHealedJson('"line\tTab'), "line\tTab");
+    assert.deepEqual(parseHealedJson('```json{"a":1}```'), { a: 1 });
+  });
+
+  it("throws on input that is not JSON", () => {
+    assert.throws(() => parseHealedJson("hello"), SyntaxError);
+  });
+});

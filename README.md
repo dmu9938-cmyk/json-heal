@@ -5,13 +5,13 @@ Zero-dependency real-time repair for truncated or malformed JSON emitted by stre
 ## Installation
 
 ```bash
-npm install json-heal
+npm install github:dmu9938-cmyk/json-heal
 ```
 
 ## Quickstart
 
 ```ts
-import { parseHealedJson } from "json-heal";
+import { parseHealedJson } from "@dmu9938-cmyk/json-heal";
 
 const partialStream = '{"title": "Roadmap", "items": ["Setup CI", "Add tests';
 const data = parseHealedJson<{ title: string; items: string[] }>(partialStream);
@@ -22,7 +22,9 @@ console.log(data);
 
 ## Roadmap
 
-See the pinned [Roadmap issue](https://github.com/dmu9938-cmyk/json-heal/issues) for upcoming features (single-quoted string normalization, streaming transform helper, and benchmark suite).
+- Single-quoted string normalization
+- Streaming `TransformStream` helper
+- Benchmark suite
 
 ## Contributing & Security
 
